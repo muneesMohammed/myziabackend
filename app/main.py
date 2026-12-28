@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from app.config import settings
 from app.database import engine, Base
+from app.api.routes import imagekit
 from app.routers import (
     auth,
     products,
@@ -91,6 +92,8 @@ for r in api_routers:
 # Also mount at root as fallback so /auth/admin-login, /products, etc. never 404
 for r in api_routers:
     app.include_router(r)
+
+app.include_router(imagekit.router)
 
 @app.get("/")
 def root():
