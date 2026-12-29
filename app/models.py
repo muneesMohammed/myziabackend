@@ -193,6 +193,20 @@ class Notification(Base):
     staff = relationship("Staff", back_populates="notifications")
 
 
+class ImageKitAsset(Base):
+    __tablename__ = "imagekit_assets"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    file_id = Column(String(255), unique=True, index=True, nullable=False)
+    name = Column(String(255), nullable=False)
+    file_path = Column(String(500), nullable=False)
+    url = Column(String(1000), nullable=False)
+    thumbnail = Column(String(1000), nullable=True)
+    folder_path = Column(String(500), nullable=False, index=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+
+
 class CartItem(Base):
     __tablename__ = "cart_items"
 

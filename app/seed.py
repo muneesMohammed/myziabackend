@@ -217,29 +217,27 @@ def seed_database():
             print("[OK] Coupons seeded")
 
         # 7. Seed Reviews
-        if db.query(Review).count() == 0:
-            reviews_list = [
-                {"user_name": "Alex K.", "content": "Finding clothes that align with my personal style used to be a challenge until I discovered MyZiya. The perfume range is truly remarkable!", "rating": 5.0, "date": "August 14, 2023"},
-                {"user_name": "Sarah M.", "content": "I'm blown away by the quality and style of the perfumed creams. Every piece I've bought has exceeded my expectations.", "rating": 5.0, "date": "August 15, 2023"},
-                {"user_name": "Ethan R.", "content": "This attar oil is a must-have for anyone who appreciates luxury fragrances. The scent profile is exquisite and long lasting.", "rating": 5.0, "date": "August 16, 2023"},
-                {"user_name": "Olivia P.", "content": "As a fragrance enthusiast, I value purity and authenticity. This perfume cream not only smells divine but feels wonderful on skin.", "rating": 5.0, "date": "August 17, 2023"},
-                {"user_name": "Liam K.", "content": "This Bakhoor is a fusion of rich traditional spices and soothing wood. The smoke diffusion fills the room with calm elegance.", "rating": 5.0, "date": "August 18, 2023"},
-                {"user_name": "Samantha D.", "content": "I absolutely love this pocket spray! Convenient to carry and the fragrance notes are super pleasant.", "rating": 5.0, "date": "August 19, 2023"}
-            ]
-            first_product = db.query(Product).first()
-            prod_id = first_product.id if first_product else "1"
+        reviews_list = [
+            {"user_name": "Alex K.", "content": "Finding luxury fragrances that truly match my personal style used to be a challenge until I discovered MYZIA Perfumes. The rich notes and long-lasting sillage are remarkable, catering to every occasion.", "rating": 5.0, "date": "August 14, 2023"},
+            {"user_name": "Sarah M.", "content": "I'm blown away by the quality and projection of the perfumes I received from MYZIA. From fresh daytime floral notes to deep evening Oud blends, every bottle exceeds my expectations.", "rating": 5.0, "date": "August 15, 2023"},
+            {"user_name": "Ethan R.", "content": "This fragrance is a must-have for anyone who appreciates fine perfumery. The complex layering of subtle spice and warm woody notes caught my attention immediately. The longevity is incredible.", "rating": 5.0, "date": "August 16, 2023"},
+            {"user_name": "Olivia P.", "content": "As a perfume enthusiast, I value authenticity and lasting power. MYZIA fragrances not only embody elegance but also feel truly luxurious to wear. The scent trail stays radiant all day.", "rating": 5.0, "date": "August 17, 2023"},
+            {"user_name": "Liam K.", "content": "This fragrance is a fusion of comfort and pure luxury. The aroma is rich, smooth, and speaks volumes about master perfumery. It's like wearing a invisible cloak of confidence.", "rating": 5.0, "date": "August 18, 2023"},
+            {"user_name": "Samantha D.", "content": "I absolutely love MYZIA perfumes! The scent profiles are so unique and sophisticated. I get compliments everywhere I go. It has quickly become my go-to signature fragrance.", "rating": 5.0, "date": "August 19, 2023"}
+        ]
+        first_product = db.query(Product).first()
+        prod_id = first_product.id if first_product else "1"
 
-            for r_item in reviews_list:
-                rev = Review(
-                    product_id=prod_id,
-                    user_name=r_item["user_name"],
-                    content=r_item["content"],
-                    rating=r_item["rating"],
-                    date=r_item["date"]
-                )
+        for r_item in reviews_list:
+            rev = db.query(Review).filter(Review.user_name == r_item["user_name"]).first()
+            if rev is None:
+                rev = Review(product_id=prod_id, user_name=r_item["user_name"])
                 db.add(rev)
-            db.commit()
-            print("[OK] Reviews seeded")
+            rev.content = r_item["content"]
+            rev.rating = r_item["rating"]
+            rev.date = r_item["date"]
+        db.commit()
+        print("[OK] Reviews seeded")
 
         # 8. Seed Sample Orders
         if db.query(Order).count() == 0:

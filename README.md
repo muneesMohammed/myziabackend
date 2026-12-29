@@ -32,6 +32,11 @@ A production-ready, modular **FastAPI** backend with **SQLAlchemy ORM**, **JWT A
 4. **Interactive Swagger & OpenAPI Documentation**:
    - Interactive UI available at `http://127.0.0.1:8000/docs` or `http://127.0.0.1:8000/redoc`.
 
+5. **ImageKit Folder Sync**:
+   - `POST /api/imagekit/sync?folder_path=/products/` fetches image assets from an ImageKit folder and stores their names and URLs in the `imagekit_assets` table. This endpoint requires an admin bearer token.
+   - `GET /api/imagekit/files` returns the stored assets. Add `?folder_path=/products/` to filter by folder.
+   - Configure `IMAGEKIT_PRIVATE_KEY` and `IMAGEKIT_PUBLIC_KEY` in the backend environment.
+
 ---
 
 ## 🚀 Getting Started
